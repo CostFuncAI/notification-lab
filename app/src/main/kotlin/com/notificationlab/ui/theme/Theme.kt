@@ -1,34 +1,65 @@
 package com.notificationlab.ui.theme
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
+/**
+ * Extended colors that are not part of Material 3 color scheme.
+ * These semantic colors are used for status indicators and feedback.
+ */
+data class ExtendedColors(
+    val success: Color = Success,
+    val info: Color = Info,
+)
+
+val LocalExtendedColors = staticCompositionLocalOf { ExtendedColors() }
+
 private val DarkColorScheme = darkColorScheme(
-    primary = Color(0xFFFF9800),
+    primary = Orange,
     onPrimary = Color.Black,
-    primaryContainer = Color(0xFFF57C00),
+    primaryContainer = OrangeDark,
     onPrimaryContainer = Color.White,
-    secondary = Color(0xFFFFB74D),
+    secondary = OrangeLight,
     onSecondary = Color.Black,
-    background = Color(0xFF1A1A1A),
-    onBackground = Color(0xFFE0E0E0),
-    surface = Color(0xFF2D2D2D),
-    onSurface = Color(0xFFE0E0E0),
-    surfaceVariant = Color(0xFF3D3D3D),
-    onSurfaceVariant = Color(0xFF9E9E9E),
-    error = Color(0xFFCF6679),
+    background = Background,
+    onBackground = OnSurface,
+    surface = Surface,
+    onSurface = OnSurface,
+    surfaceVariant = SurfaceVariant,
+    onSurfaceVariant = OnSurfaceVariant,
+    error = Error,
     onError = Color.Black,
 )
 
+/**
+ * Notification Lab theme.
+ *
+ * Uses a dark theme with orange as the primary accent color.
+ * Extended colors (success, info) are provided via CompositionLocal.
+ */
 @Composable
 fun NotificationLabTheme(
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
-    MaterialTheme(
-        colorScheme = DarkColorScheme,
-        content = content
-    )
+    val extendedColors = ExtendedColors()
+
+    CompositionLocalProvider(LocalExtendedColors provides extendedColors) {
+        MaterialTheme(
+            colorScheme = DarkColorScheme,
+            content = content,
+        )
+    }
+}
+
+/**
+ * Access extended colors from the current theme.
+ */
+object NotificationLabTheme {
+    val extendedColors: ExtendedColors
+        @Composable
+        get() = LocalExtendedColors.current
 }

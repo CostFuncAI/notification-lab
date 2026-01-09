@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.hilt)
     alias(libs.plugins.ksp)
 }
@@ -57,6 +58,7 @@ android {
 dependencies {
     // Kotlin
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.kotlinx.serialization.json)
 
     // AndroidX Core
     implementation(libs.androidx.core.ktx)
@@ -90,6 +92,9 @@ dependencies {
 
     // DataStore
     implementation(libs.datastore.preferences)
+
+    // Media (for MediaStyle notifications)
+    implementation(libs.androidx.media)
 
     // Coil for image loading
     implementation(libs.coil.compose)

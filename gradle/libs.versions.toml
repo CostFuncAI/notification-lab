@@ -3,6 +3,7 @@ agp = "8.7.3"
 kotlin = "2.0.21"
 ksp = "2.0.21-1.0.27"
 coroutines = "1.9.0"
+kotlinxSerialization = "1.7.3"
 hilt = "2.53.1"
 hiltNavigationCompose = "1.2.0"
 androidxCore = "1.15.0"
@@ -10,6 +11,7 @@ androidxLifecycle = "2.8.7"
 androidxActivity = "1.9.3"
 composeBom = "2024.12.01"
 androidxNavigation = "2.8.5"
+androidxMedia = "1.7.0"
 room = "2.6.1"
 datastore = "1.1.1"
 coil = "2.7.0"
@@ -17,6 +19,7 @@ coil = "2.7.0"
 [libraries]
 # Kotlin
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
 
 # AndroidX Core
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "androidxCore" }
@@ -50,6 +53,9 @@ room-compiler = { group = "androidx.room", name = "room-compiler", version.ref =
 # DataStore
 datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
 
+# Media
+androidx-media = { group = "androidx.media", name = "media", version.ref = "androidxMedia" }
+
 # Coil (for image loading)
 coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
 
@@ -65,5 +71,6 @@ kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-cor
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

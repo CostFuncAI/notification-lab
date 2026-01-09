@@ -43,3 +43,4 @@ google-services.json
 
 # Kotlin
 *.kotlin_module
+.kotlin/
